@@ -85,7 +85,6 @@ class ViewInSearch extends ElementAction
      */
     private function _playgroundUrl(int $elementId): ?string
     {
-        /** @phpstan-ignore-next-line the element type is not known ahead of time */
         $element = Craft::$app->getElements()->getElementById($elementId);
 
         if ($element === null) {

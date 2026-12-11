@@ -135,7 +135,7 @@ class AiProvidersController extends ProController
 
         // A config-file provider is read-only; writing to project config under its
         // handle would be shadowed by config on read (a silent inert write).
-        if ($original !== '' && (Typesense::$plugin->getAiProviders()->getProvider($original)?->readOnly ?? false)) {
+        if ($original !== '' && (Typesense::$plugin->getAiProviders()->getProvider($original)->readOnly ?? false)) {
             return $this->asFailure(Craft::t('typesense', 'This provider is declared in config/typesense.php and is read only.'));
         }
 
@@ -225,7 +225,7 @@ class AiProvidersController extends ProController
 
         // A config-file conversation model is read-only; a write under its handle
         // would be shadowed by config on read (a silent inert write).
-        if ($original !== '' && (Typesense::$plugin->getAiProviders()->getConversationModel($original)?->readOnly ?? false)) {
+        if ($original !== '' && (Typesense::$plugin->getAiProviders()->getConversationModel($original)->readOnly ?? false)) {
             return $this->asFailure(Craft::t('typesense', 'This conversation model is declared in config/typesense.php and is read only.'));
         }
 
