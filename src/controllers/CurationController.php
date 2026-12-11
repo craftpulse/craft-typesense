@@ -224,7 +224,6 @@ class CurationController extends ProController
         $elementId = (int)$this->request->getRequiredBodyParam('elementId');
         $position = (int)$this->request->getBodyParam('position', 1);
 
-        /** @phpstan-ignore-next-line the element type is not known ahead of time */
         $element = Craft::$app->getElements()->getElementById($elementId);
 
         if ($element === null || $query === '') {
@@ -288,8 +287,6 @@ class CurationController extends ProController
      *
      * @param array{editBase: string, editKey: string, screenName: string, navItems: array<string, mixed>, collection: ?Collection, disabled: bool} $screen
      * @return Response
-     * @throws \yii\base\Exception
-     * @throws \yii\base\InvalidConfigException
      * @author CraftPulse
      */
     private function _disabledShell(array $screen): Response

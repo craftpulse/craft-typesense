@@ -170,7 +170,16 @@ it('moves a group grant onto the kebab name and drops the old row', function() {
 it('rewrites a group project-config permission list, leaving its other handles alone', function() {
     $projectConfig = Craft::$app->getProjectConfig();
     $path = sprintf('users.groups.%s.permissions', StringHelper::UUID());
-    $projectConfig->set($path, ['accesscp', 'typesense:managekeys']);
+    // Seed with events muted: a bare permissions path would fire the group
+    // change handler, which needs a full group config (name and handle).
+    $muteEvents = $projectConfig->muteEvents;
+    $projectConfig->muteEvents = true;
+
+    try {
+        $projectConfig->set($path, ['accesscp', 'typesense:managekeys']);
+    } finally {
+        $projectConfig->muteEvents = $muteEvents;
+    }
 
     try {
         (new m260729_120000_kebab_case_permissions())->safeUp();
@@ -180,7 +189,9 @@ it('rewrites a group project-config permission list, leaving its other handles a
             ->toContain('accesscp')
             ->not->toContain('typesense:managekeys');
     } finally {
+        $projectConfig->muteEvents = true;
         $projectConfig->remove($path);
+        $projectConfig->muteEvents = $muteEvents;
     }
 });
 

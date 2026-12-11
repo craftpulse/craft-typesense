@@ -248,8 +248,6 @@ class SynonymsController extends ProController
      *
      * @param array{editBase: string, editKey: string, screenName: string, navItems: array<string, mixed>, collection: ?Collection, disabled: bool} $screen
      * @return Response
-     * @throws \yii\base\Exception
-     * @throws \yii\base\InvalidConfigException
      * @author CraftPulse
      */
     private function _disabledShell(array $screen): Response
