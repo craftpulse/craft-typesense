@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/) and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## 5.8.5 - 2026-12-11
+
+- Added support for `illuminate/collections` 11, so the plugin can be installed alongside Carbon 3 and Craft 5.12.6 or later.
+
 ## 5.8.4 - 2026-08-06
 > ### Heads up: namespace move in 5.9.0
 > In 5.9.0 the internal PHP namespace moves from `percipiolondon\typesense` to `craftpulse\typesense`. The Composer package name (`craftpulse/craft-typesense`) and the plugin handle (`typesense`) do not change, so project config, permissions, and settings are unaffected. The move is bridged in both directions: on this 5.8.x line a forward-compatibility alias lets you reference the future `craftpulse\typesense\*` class names today, and on 5.9.0 a backwards-compatibility alias keeps the `percipiolondon\typesense\*` names working (with a deprecation notice). Update your imports to `craftpulse\typesense\*` before upgrading.
