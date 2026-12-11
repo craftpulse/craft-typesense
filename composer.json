@@ -37,6 +37,7 @@
     "require-dev": {
         "craftcms/ecs": "dev-main",
         "craftcms/phpstan": "dev-main",
+        "phpstan/phpstan": "^2.1",
         "markhuot/craft-pest-core": "^3.2",
         "nystudio107/craft-plugin-vite": "^5.0.0",
         "vlucas/phpdotenv": "^5.4.0"
